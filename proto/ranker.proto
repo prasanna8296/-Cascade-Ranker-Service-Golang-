@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package ranker;
+
+option go_package = "cascadeService/gen/rankerpb;rankerpb";
+
+message CascadeParams {
+  double alpha = 1;
+  double beta = 2;
+  map<string, double> coeffs = 3;
+}
+
+message Candidate {
+  string id = 1;
+  map<string, double> features = 2;
+}
+
+message RequestSearch {
+  CascadeParams params = 1;
+  repeated Candidate candidates = 2;
+  int32 top_k = 3;
+}
+
+message ScoredCandidate {
+  string id = 1;
+  double score = 2;
+}
+
+message SearchResponse {
+  repeated ScoredCandidate candidates = 1;  // 👈 must exist
+}
+
+service Ranker {
+  rpc Search(RequestSearch) returns (SearchResponse);
+}

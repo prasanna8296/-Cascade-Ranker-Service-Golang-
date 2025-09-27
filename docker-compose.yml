@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  ranker:
+    build: .
+    ports:
+      - "50051:50051"
+      - "2112:2112"
+    environment:
+      - RANKER_ALPHA=1.0
+      - RANKER_BETA=0.0
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml

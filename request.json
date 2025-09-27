@@ -1,0 +1,16 @@
+{
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "coeffs": {
+      "feature1": 1.5,
+      "feature2": 0.5
+    }
+  },
+  "candidates": [
+    {"id": "cand1", "features": {"feature1": 2.0, "feature2": 1.0}},
+    {"id": "cand2", "features": {"feature1": 1.0, "feature2": 2.0}},
+    {"id": "cand3", "features": {"feature1": 0.5, "feature2": 0.5}}
+  ],
+  "top_k": 2
+}
